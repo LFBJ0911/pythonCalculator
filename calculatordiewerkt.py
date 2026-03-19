@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 
-import math
 import tkinter as tk
-import tkinter.messagebox as messbox
 
 #KLEURTJES voor de rekenmachine
 zwart = "#0c0c0c"
