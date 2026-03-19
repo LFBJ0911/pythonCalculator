@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 
-import math
 import tkinter as tk
-import tkinter.messagebox as messbox
 
 #KLEURTJES voor de rekenmachine
 zwart = "#0c0c0c"
@@ -27,13 +25,12 @@ def equal():
         result = str(eval(expr))
         display.set(result)
         expr = ""
-    except:
-        if '/0' in expr:
-            display.set("Undefined: /0 in expr (press 'clear' first)")
-            expr = ""
-        else:
-            display.set("error, (press 'clear' first)")
-            expr = ""
+    except ZeroDivisionError:
+        display.set("Undefined: /0 in expr (press 'clear' first)")
+        expr = ""
+    except (SyntaxError, ValueError):
+        display.set("error, (press 'clear' first)")
+        expr = ""
 
 
 def clear():
@@ -45,6 +42,15 @@ def delete():
     global expr
     expr = expr[:-1]
     display.set(expr)
+
+
+def create_button(parent, text, bg_color, fg_color, command=None):
+    """Create a button with consistent styling."""
+    if command is None:
+        def command():
+            return press(text)
+    return tk.Button(parent, text=text, background=bg_color, foreground=fg_color,
+                     font="Ubuntu 20 bold", command=command)
 
 # Main Program:
 
@@ -67,96 +73,64 @@ if __name__ == "__main__":
     # Knoppen Frame
     bottom_frame = tk.Frame(mother, background = zwart)
 
-    knop_7 = tk.Button(bottom_frame, text = "7", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(7))
-    knop_8 = tk.Button(bottom_frame, text = "8", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(8))
-    knop_9 = tk.Button(bottom_frame, text = "9", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(9))
+    knoppen_cijfers = {}
+    for i in range(10):
+        knoppen_cijfers[i] = create_button(bottom_frame, str(i), primary_roze, grijsblauw)
 
-    knop_4 = tk.Button(bottom_frame, text = "4", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(4))
-    knop_5 = tk.Button(bottom_frame, text = "5", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(5))
-    knop_6 = tk.Button(bottom_frame, text = "6", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(6))
+    operators = {
+        "decimaal": ".",
+        "delen": "/",
+        "haakjes_open": "(",
+        "haakjes_sluiten": ")",
+        "min": "-",
+        "plus": "+",
+        "vermenigvuldigen": "*"
+    }
 
-    knop_1 = tk.Button(bottom_frame, text = "1", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(1))
-    knop_2 = tk.Button(bottom_frame, text = "2", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(2))
-    knop_3 = tk.Button(bottom_frame, text = "3", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(3))
+    knoppen_operators = {}
+    for name, symbol in operators.items():
+        knoppen_operators[name] = create_button(bottom_frame, symbol, secondary_paars, font_roze)
 
-    knop_0 = tk.Button(bottom_frame, text = "0", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(0))
-    knop_decimaal = tk.Button(bottom_frame, text = ".", background = secondary_paars, foreground = font_roze,
-                              font = "Ubuntu 20 bold", command = lambda: press("."))
-
-    knop_min = tk.Button(bottom_frame, text = "-", background = secondary_paars, foreground = font_roze,
-                         font = "Ubuntu 20 bold", command = lambda: press("-"))
-    knop_plus = tk.Button(bottom_frame, text = "+", background = secondary_paars, foreground = font_roze,
-                          font = "Ubuntu 20 bold", command = lambda: press("+"))
-    knop_enter = tk.Button(bottom_frame, text = "enter", background = secondary_paars, foreground = font_roze,
-                           font = "Ubuntu 20 bold", command = equal)
-
-    knop_vermenigvuldigen = tk.Button(bottom_frame, text = "*", background = secondary_paars, foreground = font_roze,
-                                      font = "Ubuntu 20 bold", command = lambda: press("*"))
-    knop_delen = tk.Button(bottom_frame, text = "/", background = secondary_paars, foreground = font_roze,
-                           font = "Ubuntu 20 bold", command = lambda: press("/"))
-
-    knop_macht = tk.Button(bottom_frame, text = "^", background = secondary_paars, foreground = font_roze,
-                           font = "Ubuntu 20 bold", command = lambda: press("**"))
-    knop_delete = tk.Button(bottom_frame, text = "del", background = grijsblauw, foreground = zwart,
-                            font = "Ubuntu 20 bold", command = delete)
-    knop_clear = tk.Button(bottom_frame, text = "clear", background = grijsblauw, foreground = zwart,
-                           font = "Ubuntu 20 bold", command = clear)
-    knop_haakjes_open = tk.Button(bottom_frame, text = "(", background = secondary_paars, foreground = font_roze,
-                           font = "Ubuntu 20 bold", command = lambda: press("("))
-    knop_haakjes_sluiten = tk.Button(bottom_frame, text = ")", background = secondary_paars, foreground = font_roze,
-                           font = "Ubuntu 20 bold", command = lambda: press(")"))
-
+    knop_clear = create_button(bottom_frame, "clear", grijsblauw, zwart, clear)
+    knop_delete = create_button(bottom_frame, "del", grijsblauw, zwart, delete)
+    knop_enter = create_button(bottom_frame, "enter", secondary_paars, font_roze, equal)
+    knop_macht = create_button(bottom_frame, "^", secondary_paars, font_roze, lambda: press("**"))
 
     # Knoppen Frame Layout
-    bottom_frame.columnconfigure(0, weight = 1, uniform = 'fred')
-    bottom_frame.columnconfigure(1, weight = 1, uniform = 'fred')
-    bottom_frame.columnconfigure(2, weight = 1, uniform = 'fred')
-    bottom_frame.columnconfigure(3, weight = 1, uniform = 'fred')
-    bottom_frame.rowconfigure(0, weight = 1, uniform = 'fred')
-    bottom_frame.rowconfigure(1, weight = 1, uniform = 'fred')
-    bottom_frame.rowconfigure(2, weight = 1, uniform = 'fred')
-    bottom_frame.rowconfigure(3, weight = 1, uniform = 'fred')
-    bottom_frame.rowconfigure(4, weight = 1, uniform = 'fred')
-    bottom_frame.rowconfigure(5, weight = 1, uniform = 'fred')
+
+    for col in range(4):
+        bottom_frame.columnconfigure(col, weight=1, uniform='fred')
+
+    for row in range(6):
+        bottom_frame.rowconfigure(row, weight=1, uniform='fred')
 
     # Layout van de knoppen
 
-    knop_haakjes_open.grid(row = 0, column = 0, sticky = 'nsew', pady = 5, padx = 5)
-    knop_haakjes_sluiten.grid(row = 0, column = 1, sticky = 'nsew', pady = 5, padx = 5)
-    knop_delete.grid(row = 0, column = 2, sticky = 'nsew', pady = 5, padx = 5)
-    knop_clear.grid(row = 0, column = 3, sticky = 'nsew', pady = 5, padx = 5)
+    grid_options = {'sticky': 'nsew', 'pady': 5, 'padx': 5}
 
-    knop_macht.grid(row = 1, column = 0, sticky = 'nsew', pady = 5, padx = 5)
-    knop_delen.grid(row = 1, column = 1, sticky = 'nsew', pady = 5, padx = 5)
-    knop_vermenigvuldigen.grid(row = 1, column = 2, sticky = 'nsew', pady = 5, padx = 5)
-    knop_min.grid(row = 1, column = 3, sticky = 'nsew', pady = 5, padx = 5)
+    knoppen_cijfers[0].grid(row=5, column=0, columnspan=2, **grid_options)
+    knoppen_cijfers[1].grid(row=4, column=0, **grid_options)
+    knoppen_cijfers[2].grid(row=4, column=1, **grid_options)
+    knoppen_cijfers[3].grid(row=4, column=2, **grid_options)
+    knoppen_cijfers[4].grid(row=3, column=0, **grid_options)
+    knoppen_cijfers[5].grid(row=3, column=1, **grid_options)
+    knoppen_cijfers[6].grid(row=3, column=2, **grid_options)
+    knoppen_cijfers[7].grid(row=2, column=0, **grid_options)
+    knoppen_cijfers[8].grid(row=2, column=1, **grid_options)
+    knoppen_cijfers[9].grid(row=2, column=2, **grid_options)
 
-    knop_7.grid(row = 2, column = 0, sticky = 'nsew', pady = 5, padx = 5)
-    knop_8.grid(row = 2, column = 1, sticky = 'nsew', pady = 5, padx = 5)
-    knop_9.grid(row = 2, column = 2, sticky = 'nsew', pady = 5, padx = 5)
-    knop_plus.grid(row = 2, column = 3, rowspan = 2, sticky = 'nsew', pady = 5, padx = 5)
+    knoppen_operators["decimaal"].grid(row=5, column=2, **grid_options)
+    knoppen_operators["delen"].grid(row=1, column=1, **grid_options)
+    knoppen_operators["haakjes_open"].grid(row=0, column=0, **grid_options)
+    knoppen_operators["haakjes_sluiten"].grid(row=0, column=1, **grid_options)
+    knoppen_operators["min"].grid(row=1, column=3, **grid_options)
+    knoppen_operators["plus"].grid(row=2, column=3, rowspan=2, **grid_options)
+    knoppen_operators["vermenigvuldigen"].grid(row=1, column=2, **grid_options)
 
-    knop_4.grid(row = 3, column = 0, sticky = 'nsew', pady = 5, padx = 5)
-    knop_5.grid(row = 3, column = 1, sticky = 'nsew', pady = 5, padx = 5)
-    knop_6.grid(row = 3, column = 2, sticky = 'nsew', pady = 5, padx = 5)
-
-    knop_1.grid(row = 4, column = 0, sticky = 'nsew', pady = 5, padx = 5)
-    knop_2.grid(row = 4, column = 1, sticky = 'nsew', pady = 5, padx = 5)
-    knop_3.grid(row = 4, column = 2, sticky = 'nsew', pady = 5, padx = 5)
-
-    knop_0.grid(row = 5, column = 0, columnspan = 2, sticky = 'nsew', pady = 5, padx = 5)
-    knop_decimaal.grid(row = 5, column = 2, sticky = 'nsew', pady = 5, padx = 5)
-    knop_enter.grid(row = 4, column = 3, rowspan = 2, sticky = 'nsew', pady = 5, padx = 5)
+    knop_macht.grid(row=1, column=0, **grid_options)
+    knop_clear.grid(row=0, column=3, **grid_options)
+    knop_delete.grid(row=0, column=2, **grid_options)
+    knop_enter.grid(row=4, column=3, rowspan=2, **grid_options)
 
     '''
     #Scientific Menu Frame
