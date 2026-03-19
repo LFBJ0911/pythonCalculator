@@ -25,7 +25,7 @@ def equal():
         result = str(eval(expr))
         display.set(result)
         expr = ""
-    except:
+    except Exception:
         if '/0' in expr:
             display.set("Undefined: /0 in expr (press 'clear' first)")
             expr = ""
