@@ -46,6 +46,13 @@ def delete():
     expr = expr[:-1]
     display.set(expr)
 
+
+def create_button(parent, text, bg_color, fg_color, command):
+    """Create a button with consistent styling."""
+    return tk.Button(parent, text=text, background=bg_color, foreground=fg_color,
+                     font="Ubuntu 20 bold", command=command)
+
+
 # Main Program:
 
 if __name__ == "__main__":
@@ -67,55 +74,33 @@ if __name__ == "__main__":
     # Knoppen Frame
     bottom_frame = tk.Frame(mother, background = zwart)
 
-    knop_7 = tk.Button(bottom_frame, text = "7", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(7))
-    knop_8 = tk.Button(bottom_frame, text = "8", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(8))
-    knop_9 = tk.Button(bottom_frame, text = "9", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(9))
+    knop_7 = create_button(bottom_frame, "7", primary_roze, grijsblauw, lambda: press(7))
+    knop_8 = create_button(bottom_frame, "8", primary_roze, grijsblauw, lambda: press(8))
+    knop_9 = create_button(bottom_frame, "9", primary_roze, grijsblauw, lambda: press(9))
 
-    knop_4 = tk.Button(bottom_frame, text = "4", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(4))
-    knop_5 = tk.Button(bottom_frame, text = "5", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(5))
-    knop_6 = tk.Button(bottom_frame, text = "6", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(6))
+    knop_4 = create_button(bottom_frame, "4", primary_roze, grijsblauw, lambda: press(4))
+    knop_5 = create_button(bottom_frame, "5", primary_roze, grijsblauw, lambda: press(5))
+    knop_6 = create_button(bottom_frame, "6", primary_roze, grijsblauw, lambda: press(6))
 
-    knop_1 = tk.Button(bottom_frame, text = "1", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(1))
-    knop_2 = tk.Button(bottom_frame, text = "2", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(2))
-    knop_3 = tk.Button(bottom_frame, text = "3", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(3))
+    knop_1 = create_button(bottom_frame, "1", primary_roze, grijsblauw, lambda: press(1))
+    knop_2 = create_button(bottom_frame, "2", primary_roze, grijsblauw, lambda: press(2))
+    knop_3 = create_button(bottom_frame, "3", primary_roze, grijsblauw, lambda: press(3))
 
-    knop_0 = tk.Button(bottom_frame, text = "0", background = primary_roze, foreground = grijsblauw,
-                       font = "Ubuntu 20 bold", command = lambda: press(0))
-    knop_decimaal = tk.Button(bottom_frame, text = ".", background = secondary_paars, foreground = font_roze,
-                              font = "Ubuntu 20 bold", command = lambda: press("."))
+    knop_0 = create_button(bottom_frame, "0", primary_roze, grijsblauw, lambda: press(0))
+    knop_decimaal = create_button(bottom_frame, ".", secondary_paars, font_roze, lambda: press("."))
 
-    knop_min = tk.Button(bottom_frame, text = "-", background = secondary_paars, foreground = font_roze,
-                         font = "Ubuntu 20 bold", command = lambda: press("-"))
-    knop_plus = tk.Button(bottom_frame, text = "+", background = secondary_paars, foreground = font_roze,
-                          font = "Ubuntu 20 bold", command = lambda: press("+"))
-    knop_enter = tk.Button(bottom_frame, text = "enter", background = secondary_paars, foreground = font_roze,
-                           font = "Ubuntu 20 bold", command = equal)
+    knop_min = create_button(bottom_frame, "-", secondary_paars, font_roze, lambda: press("-"))
+    knop_plus = create_button(bottom_frame, "+", secondary_paars, font_roze, lambda: press("+"))
+    knop_enter = create_button(bottom_frame, "enter", secondary_paars, font_roze, equal)
 
-    knop_vermenigvuldigen = tk.Button(bottom_frame, text = "*", background = secondary_paars, foreground = font_roze,
-                                      font = "Ubuntu 20 bold", command = lambda: press("*"))
-    knop_delen = tk.Button(bottom_frame, text = "/", background = secondary_paars, foreground = font_roze,
-                           font = "Ubuntu 20 bold", command = lambda: press("/"))
+    knop_vermenigvuldigen = create_button(bottom_frame, "*", secondary_paars, font_roze, lambda: press("*"))
+    knop_delen = create_button(bottom_frame, "/", secondary_paars, font_roze, lambda: press("/"))
 
-    knop_macht = tk.Button(bottom_frame, text = "^", background = secondary_paars, foreground = font_roze,
-                           font = "Ubuntu 20 bold", command = lambda: press("**"))
-    knop_delete = tk.Button(bottom_frame, text = "del", background = grijsblauw, foreground = zwart,
-                            font = "Ubuntu 20 bold", command = delete)
-    knop_clear = tk.Button(bottom_frame, text = "clear", background = grijsblauw, foreground = zwart,
-                           font = "Ubuntu 20 bold", command = clear)
-    knop_haakjes_open = tk.Button(bottom_frame, text = "(", background = secondary_paars, foreground = font_roze,
-                           font = "Ubuntu 20 bold", command = lambda: press("("))
-    knop_haakjes_sluiten = tk.Button(bottom_frame, text = ")", background = secondary_paars, foreground = font_roze,
-                           font = "Ubuntu 20 bold", command = lambda: press(")"))
-
+    knop_macht = create_button(bottom_frame, "^", secondary_paars, font_roze, lambda: press("**"))
+    knop_delete = create_button(bottom_frame, "del", grijsblauw, zwart, delete)
+    knop_clear = create_button(bottom_frame, "clear", grijsblauw, zwart, clear)
+    knop_haakjes_open = create_button(bottom_frame, "(", secondary_paars, font_roze, lambda: press("("))
+    knop_haakjes_sluiten = create_button(bottom_frame, ")", secondary_paars, font_roze, lambda: press(")"))
 
     # Knoppen Frame Layout
     bottom_frame.columnconfigure(0, weight = 1, uniform = 'fred')
