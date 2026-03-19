@@ -73,24 +73,23 @@ if __name__ == "__main__":
     # Knoppen Frame
     bottom_frame = tk.Frame(mother, background = zwart)
 
-    knop_0 = create_button(bottom_frame, "0", primary_roze, grijsblauw)
-    knop_1 = create_button(bottom_frame, "1", primary_roze, grijsblauw)
-    knop_2 = create_button(bottom_frame, "2", primary_roze, grijsblauw)
-    knop_3 = create_button(bottom_frame, "3", primary_roze, grijsblauw)
-    knop_4 = create_button(bottom_frame, "4", primary_roze, grijsblauw)
-    knop_5 = create_button(bottom_frame, "5", primary_roze, grijsblauw)
-    knop_6 = create_button(bottom_frame, "6", primary_roze, grijsblauw)
-    knop_7 = create_button(bottom_frame, "7", primary_roze, grijsblauw)
-    knop_8 = create_button(bottom_frame, "8", primary_roze, grijsblauw)
-    knop_9 = create_button(bottom_frame, "9", primary_roze, grijsblauw)
+    knoppen_cijfers = {}
+    for i in range(10):
+        knoppen_cijfers[i] = create_button(bottom_frame, str(i), primary_roze, grijsblauw)
 
-    knop_decimaal = create_button(bottom_frame, ".", secondary_paars, font_roze)
-    knop_delen = create_button(bottom_frame, "/", secondary_paars, font_roze)
-    knop_haakjes_open = create_button(bottom_frame, "(", secondary_paars, font_roze)
-    knop_haakjes_sluiten = create_button(bottom_frame, ")", secondary_paars, font_roze)
-    knop_min = create_button(bottom_frame, "-", secondary_paars, font_roze)
-    knop_plus = create_button(bottom_frame, "+", secondary_paars, font_roze)
-    knop_vermenigvuldigen = create_button(bottom_frame, "*", secondary_paars, font_roze)
+    operators = {
+        "decimaal": ".",
+        "delen": "/",
+        "haakjes_open": "(",
+        "haakjes_sluiten": ")",
+        "min": "-",
+        "plus": "+",
+        "vermenigvuldigen": "*"
+    }
+
+    knoppen_operators = {}
+    for name, symbol in operators.items():
+        knoppen_operators[name] = create_button(bottom_frame, symbol, secondary_paars, font_roze)
 
     knop_clear = create_button(bottom_frame, "clear", grijsblauw, zwart, clear)
     knop_delete = create_button(bottom_frame, "del", grijsblauw, zwart, delete)
@@ -107,32 +106,31 @@ if __name__ == "__main__":
 
     # Layout van de knoppen
 
-    knop_haakjes_open.grid(row = 0, column = 0, sticky = 'nsew', pady = 5, padx = 5)
-    knop_haakjes_sluiten.grid(row = 0, column = 1, sticky = 'nsew', pady = 5, padx = 5)
-    knop_delete.grid(row = 0, column = 2, sticky = 'nsew', pady = 5, padx = 5)
-    knop_clear.grid(row = 0, column = 3, sticky = 'nsew', pady = 5, padx = 5)
+    grid_options = {'sticky': 'nsew', 'pady': 5, 'padx': 5}
 
-    knop_macht.grid(row = 1, column = 0, sticky = 'nsew', pady = 5, padx = 5)
-    knop_delen.grid(row = 1, column = 1, sticky = 'nsew', pady = 5, padx = 5)
-    knop_vermenigvuldigen.grid(row = 1, column = 2, sticky = 'nsew', pady = 5, padx = 5)
-    knop_min.grid(row = 1, column = 3, sticky = 'nsew', pady = 5, padx = 5)
+    knoppen_cijfers[0].grid(row=5, column=0, columnspan=2, **grid_options)
+    knoppen_cijfers[1].grid(row=4, column=0, **grid_options)
+    knoppen_cijfers[2].grid(row=4, column=1, **grid_options)
+    knoppen_cijfers[3].grid(row=4, column=2, **grid_options)
+    knoppen_cijfers[4].grid(row=3, column=0, **grid_options)
+    knoppen_cijfers[5].grid(row=3, column=1, **grid_options)
+    knoppen_cijfers[6].grid(row=3, column=2, **grid_options)
+    knoppen_cijfers[7].grid(row=2, column=0, **grid_options)
+    knoppen_cijfers[8].grid(row=2, column=1, **grid_options)
+    knoppen_cijfers[9].grid(row=2, column=2, **grid_options)
 
-    knop_7.grid(row = 2, column = 0, sticky = 'nsew', pady = 5, padx = 5)
-    knop_8.grid(row = 2, column = 1, sticky = 'nsew', pady = 5, padx = 5)
-    knop_9.grid(row = 2, column = 2, sticky = 'nsew', pady = 5, padx = 5)
-    knop_plus.grid(row = 2, column = 3, rowspan = 2, sticky = 'nsew', pady = 5, padx = 5)
+    knoppen_operators["decimaal"].grid(row=5, column=2, **grid_options)
+    knoppen_operators["delen"].grid(row=1, column=1, **grid_options)
+    knoppen_operators["haakjes_open"].grid(row=0, column=0, **grid_options)
+    knoppen_operators["haakjes_sluiten"].grid(row=0, column=1, **grid_options)
+    knoppen_operators["min"].grid(row=1, column=3, **grid_options)
+    knoppen_operators["plus"].grid(row=2, column=3, rowspan=2, **grid_options)
+    knoppen_operators["vermenigvuldigen"].grid(row=1, column=2, **grid_options)
 
-    knop_4.grid(row = 3, column = 0, sticky = 'nsew', pady = 5, padx = 5)
-    knop_5.grid(row = 3, column = 1, sticky = 'nsew', pady = 5, padx = 5)
-    knop_6.grid(row = 3, column = 2, sticky = 'nsew', pady = 5, padx = 5)
-
-    knop_1.grid(row = 4, column = 0, sticky = 'nsew', pady = 5, padx = 5)
-    knop_2.grid(row = 4, column = 1, sticky = 'nsew', pady = 5, padx = 5)
-    knop_3.grid(row = 4, column = 2, sticky = 'nsew', pady = 5, padx = 5)
-
-    knop_0.grid(row = 5, column = 0, columnspan = 2, sticky = 'nsew', pady = 5, padx = 5)
-    knop_decimaal.grid(row = 5, column = 2, sticky = 'nsew', pady = 5, padx = 5)
-    knop_enter.grid(row = 4, column = 3, rowspan = 2, sticky = 'nsew', pady = 5, padx = 5)
+    knop_macht.grid(row=1, column=0, **grid_options)
+    knop_clear.grid(row=0, column=3, **grid_options)
+    knop_delete.grid(row=0, column=2, **grid_options)
+    knop_enter.grid(row=4, column=3, rowspan=2, **grid_options)
 
     '''
     #Scientific Menu Frame
