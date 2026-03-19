@@ -98,16 +98,12 @@ if __name__ == "__main__":
     knop_macht = create_button(bottom_frame, "^", secondary_paars, font_roze, lambda: press("**"))
 
     # Knoppen Frame Layout
-    bottom_frame.columnconfigure(0, weight = 1, uniform = 'fred')
-    bottom_frame.columnconfigure(1, weight = 1, uniform = 'fred')
-    bottom_frame.columnconfigure(2, weight = 1, uniform = 'fred')
-    bottom_frame.columnconfigure(3, weight = 1, uniform = 'fred')
-    bottom_frame.rowconfigure(0, weight = 1, uniform = 'fred')
-    bottom_frame.rowconfigure(1, weight = 1, uniform = 'fred')
-    bottom_frame.rowconfigure(2, weight = 1, uniform = 'fred')
-    bottom_frame.rowconfigure(3, weight = 1, uniform = 'fred')
-    bottom_frame.rowconfigure(4, weight = 1, uniform = 'fred')
-    bottom_frame.rowconfigure(5, weight = 1, uniform = 'fred')
+
+    for col in range(4):
+        bottom_frame.columnconfigure(col, weight=1, uniform='fred')
+
+    for row in range(6):
+        bottom_frame.rowconfigure(row, weight=1, uniform='fred')
 
     # Layout van de knoppen
 
