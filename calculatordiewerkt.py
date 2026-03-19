@@ -48,7 +48,8 @@ def delete():
 def create_button(parent, text, bg_color, fg_color, command=None):
     """Create a button with consistent styling."""
     if command is None:
-        command = lambda: press(text)
+        def command():
+            return press(text)
     return tk.Button(parent, text=text, background=bg_color, foreground=fg_color,
                      font="Ubuntu 20 bold", command=command)
 
