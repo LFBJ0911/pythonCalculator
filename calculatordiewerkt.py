@@ -25,13 +25,12 @@ def equal():
         result = str(eval(expr))
         display.set(result)
         expr = ""
-    except Exception:
-        if '/0' in expr:
-            display.set("Undefined: /0 in expr (press 'clear' first)")
-            expr = ""
-        else:
-            display.set("error, (press 'clear' first)")
-            expr = ""
+    except ZeroDivisionError:
+        display.set("Undefined: /0 in expr (press 'clear' first)")
+        expr = ""
+    except (SyntaxError, ValueError):
+        display.set("error, (press 'clear' first)")
+        expr = ""
 
 
 def clear():
